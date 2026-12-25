@@ -99,6 +99,10 @@
    "hub": "meas",
    "label": "How to Measure Your Body"
   },
+  "bust-waist-hip-measurements": {
+   "hub": "meas",
+   "label": "Bust-Waist-Hip Measurements"
+  },
   "average-shoulder-width": {
    "hub": "meas",
    "label": "Average Shoulder Width"
