@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: "Height Comparison Chart: Compare Heights Side by Side in 3D"
-description: "Free height comparison chart: compare up to 5 people side by side in 3D, in feet and inches or cm. See the height difference and download or share it."
+description: "Compare heights side by side in 3D, up to 5 people, in feet and inches or cm. Works for giants and characters up to 33 ft. Free height comparison chart."
 ogImage: /assets/images/height-comparison-og.png
 ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
 ---
@@ -16,7 +16,7 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
       "url": "https://bodyshapecalculator.net/height-comparison/",
       "name": "Height Comparison Chart: Compare Heights Side by Side in 3D",
       "headline": "Height Comparison Chart: Compare Heights Side by Side in 3D",
-      "description": "Free height comparison chart: compare up to 5 people side by side in 3D, in feet and inches or cm. See the height difference and download or share it.",
+      "description": "Compare heights side by side in 3D, up to 5 people, in feet and inches or cm. Works for giants and characters up to 33 ft. Free height comparison chart.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://bodyshapecalculator.net/#website"
@@ -28,7 +28,7 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
         "@id": "https://bodyshapecalculator.net/height-comparison/#breadcrumb"
       },
       "datePublished": "2026-10-28",
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-12-25",
       "primaryImageOfPage": {
         "@id": "https://bodyshapecalculator.net/height-comparison/#img1"
       },
@@ -169,6 +169,14 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How tall is 15 feet compared to a human?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "15 feet (4.57 m) is about 2.6 times the height of an average U.S. man (5 ft 9 in), or 9 ft 3 in taller. It is roughly as tall as an adult giraffe. Enter 15 ft in the height comparison tool to see it next to you."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I compare heights?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -257,7 +265,7 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
       <p class="tp-eyebrow">Free tool &middot; 3D &middot; Share &amp; download</p>
       <h1 class="tp-h1">Height Comparison<span class="tp-sr"> </span><small class="tp-h1-sub">Compare Heights Side by Side in 3D</small></h1>
       <p class="tp-subtitle">Put up to five people side by side at true scale, in feet and inches or centimeters, and see exactly how much taller one is than another.</p>
-      <p class="tp-updated">Updated <time datetime="2026-10-28">October 28, 2026</time> &middot; Averages: NHANES 2021&ndash;2023</p>
+      <p class="tp-updated">Updated <time datetime="2026-12-25">December 25, 2026</time> &middot; Averages: NHANES 2021&ndash;2023</p>
     </header>
   </div>
 
@@ -278,6 +286,7 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
         <button type="button" data-preset="Avg U.S. woman|f|161.3">+ Average U.S. woman (5&prime;3.5&Prime;)</button>
         <button type="button" data-preset="Avg Dutch man|m|183.8">+ Average Dutch man</button>
         <button type="button" data-preset="Doorway|m|203.2">+ 6&prime;8&Prime; (U.S. door)</button>
+        <button type="button" data-preset="Giant|m|457.2">+ 15 ft giant</button>
       </div>
       <p class="tp-err" id="tp-err" role="alert" hidden></p>
       <div class="hc-canvas"><canvas id="tp-canvas" role="img" aria-label="3D figures standing side by side at their heights"></canvas></div>
@@ -297,6 +306,7 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
         <li><a href="#chart">Height comparison chart</a></li>
         <li><a href="#average">Average height</a></li>
         <li><a href="#differences">Common height differences</a></li>
+        <li><a href="#giant">10, 15 or 20 ft vs. a human</a></li>
         <li><a href="#couples">Height difference in couples</a></li>
         <li><a href="#how-to">How to use the tool</a></li>
         <li><a href="#measure">How to measure your height</a></li>
@@ -318,8 +328,15 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
 
   <section id="differences" aria-labelledby="differences-h">
     <h2 id="differences-h">Common Height Differences</h2>
-    <div class="tp-tablewrap"><table class="tp-table tp-num"><caption>Height differences at a glance</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Difference</th><th scope="col">In cm</th></tr></thead><tbody><tr><th scope="row">5 ft 4 in vs 5 ft 10 in</th><td>6 in</td><td>15.2 cm</td></tr><tr><th scope="row">5 ft 6 in vs 6 ft</th><td>6 in</td><td>15.2 cm</td></tr><tr><th scope="row">5 ft 9 in vs 6 ft</th><td>3 in</td><td>7.6 cm</td></tr><tr><th scope="row">5 ft 2 in vs 5 ft 8 in</th><td>6 in</td><td>15.2 cm</td></tr><tr><th scope="row">5 ft vs 6 ft</th><td>12 in</td><td>30.5 cm</td></tr><tr><th scope="row">6 ft vs 6 ft 4 in</th><td>4 in</td><td>10.2 cm</td></tr></tbody></table></div>
+    <div class="tp-tablewrap"><table class="tp-table tp-num"><caption>Height differences at a glance</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Difference</th><th scope="col">In cm</th></tr></thead><tbody><tr><th scope="row">5 ft 4 in vs 5 ft 10 in</th><td>6 in</td><td>15.2 cm</td></tr><tr><th scope="row">5 ft 6 in vs 6 ft</th><td>6 in</td><td>15.2 cm</td></tr><tr><th scope="row">5 ft 9 in vs 6 ft</th><td>3 in</td><td>7.6 cm</td></tr><tr><th scope="row">5 ft 2 in vs 5 ft 8 in</th><td>6 in</td><td>15.2 cm</td></tr><tr><th scope="row">5 ft vs 6 ft</th><td>12 in</td><td>30.5 cm</td></tr><tr><th scope="row">5 ft 2 in vs 5 ft 11 in</th><td>9 in</td><td>22.9 cm</td></tr><tr><th scope="row">5 ft 2 in vs 5 ft 7 in</th><td>5 in</td><td>12.7 cm</td></tr><tr><th scope="row">5 ft 3 in vs 5 ft 6 in</th><td>3 in</td><td>7.6 cm</td></tr><tr><th scope="row">5 ft 5 in vs 5 ft 9 in</th><td>4 in</td><td>10.2 cm</td></tr><tr><th scope="row">4 ft vs 5 ft 9 in</th><td>21 in</td><td>53.3 cm</td></tr><tr><th scope="row">6 ft vs 6 ft 4 in</th><td>4 in</td><td>10.2 cm</td></tr></tbody></table></div>
     <p>A difference of 1 to 2&nbsp;inches is hard to notice unless people stand back to back. From about 3&nbsp;inches, eye levels clearly differ; at 6&nbsp;inches or more, the shorter person&rsquo;s eyes are around the taller person&rsquo;s chin or mouth.</p>
+  </section>
+
+  <section id="giant" aria-labelledby="giant-h">
+    <h2 id="giant-h">How Big Is 10, 15 or 20 Feet Compared to a Human?</h2>
+    <p>A <strong>10&nbsp;ft</strong> figure is 1.7 times as tall as the average U.S. man, <strong>15&nbsp;ft</strong> is 2.6 times and <strong>20&nbsp;ft</strong> is 3.5 times. The tool above accepts heights up to 33&nbsp;ft (10&nbsp;m), so you can put a character, statue, animal or tree next to yourself.</p>
+    <figure class="tp-fig"><img src="/assets/images/giant-height-compared-to-human-3d.webp" width="1600" height="980" loading="lazy" decoding="async" alt="How big 10 ft, 15 ft and 20 ft are compared to a human: an average 5 ft 9 in man next to three taller figures, drawn to scale"><figcaption>An average U.S. man (5&nbsp;ft&nbsp;9&nbsp;in) next to 10, 15 and 20&nbsp;ft figures, all at the same scale.</figcaption></figure>
+    <div class="tp-tablewrap"><table class="tp-table tp-num"><caption>Heights compared with an average man (5 ft 9 in)</caption><thead><tr><th scope="col">Height</th><th scope="col">Times his height</th><th scope="col">Difference</th><th scope="col">For scale</th></tr></thead><tbody><tr><th scope="row">4 ft (1.22 m)</th><td>0.7&times;</td><td>1 ft 9 in shorter</td><td>About the height of an average 7-year-old</td></tr><tr><th scope="row">7 ft (2.13 m)</th><td>1.2&times;</td><td>1 ft 3 in taller</td><td>Taller than a standard U.S. door (6 ft 8 in)</td></tr><tr><th scope="row">8 ft (2.44 m)</th><td>1.4&times;</td><td>2 ft 3 in taller</td><td>A standard U.S. ceiling</td></tr><tr><th scope="row">9 ft (2.74 m)</th><td>1.6&times;</td><td>3 ft 3 in taller</td><td>A higher modern ceiling</td></tr><tr><th scope="row">10 ft (3.05 m)</th><td>1.7&times;</td><td>4 ft 3 in taller</td><td>A regulation basketball hoop</td></tr><tr><th scope="row">12 ft (3.66 m)</th><td>2.1&times;</td><td>6 ft 3 in taller</td><td>Two 6 ft men, one on the other</td></tr><tr><th scope="row">15 ft (4.57 m)</th><td>2.6&times;</td><td>9 ft 3 in taller</td><td>About the height of an adult giraffe (14 to 18 ft)</td></tr><tr><th scope="row">16 ft (4.88 m)</th><td>2.8&times;</td><td>10 ft 3 in taller</td><td>Just under three average men</td></tr><tr><th scope="row">20 ft (6.10 m)</th><td>3.5&times;</td><td>14 ft 3 in taller</td><td>About a two-story house to the roof edge</td></tr><tr><th scope="row">22 ft (6.71 m)</th><td>3.8&times;</td><td>16 ft 3 in taller</td><td>Nearly four average men</td></tr></tbody></table></div>
   </section>
 
   <section id="couples" aria-labelledby="couples-h">
@@ -340,6 +357,7 @@ ogImageAlt: "Height comparison: three 3D figures side by side on a height grid"
 
   <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Height Comparison FAQ</h2>
+      <details class="tp-faq"><summary><h3>How tall is 15 feet compared to a human?</h3></summary><p>15 feet (4.57 m) is about 2.6 times the height of an average U.S. man (5 ft 9 in), or 9 ft 3 in taller. It is roughly as tall as an adult giraffe. Enter 15 ft in the height comparison tool to see it next to you.</p></details>
       <details class="tp-faq"><summary><h3>How do I compare heights?</h3></summary><p>Enter each person’s height in feet and inches or centimeters. The tool draws everyone side by side at true scale on a grid and lists the difference between the tallest person and everyone else, in both inches and centimeters.</p></details>
       <details class="tp-faq"><summary><h3>What is the average height in the U.S.?</h3></summary><p>The average U.S. man aged 20 and over is 5 ft 9 in (68.9 in, 175 cm) and the average woman is 5 ft 3.5 in (63.5 in, 161 cm), according to CDC NHANES data from 2021–2023.</p></details>
       <details class="tp-faq"><summary><h3>What is the average height difference between men and women?</h3></summary><p>In the U.S., men are on average about 5.4 inches (14 cm) taller than women. Worldwide the gap is similar, around 12 to 14 cm, though it varies by country.</p></details>

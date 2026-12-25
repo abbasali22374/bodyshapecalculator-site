@@ -728,8 +728,8 @@ var TP = (function () {
   function both(cm) { var t = cm / TP.IN, f = Math.floor(t / 12), i = Math.round(t - f * 12); if (i === 12) { f++; i = 0; } return f + ' ft ' + i + ' in (' + Math.round(cm) + ' cm)'; }
   function row(p, idx) {
     var d = document.createElement('div'); d.className = 'hc-row';
-    var hIn = state.unit === 'us' ? '<span class="tp-inp"><input type="number" inputmode="numeric" data-k="ft" min="1" max="8" value="' + Math.floor(p.h / TP.IN / 12) + '" aria-label="Feet"><i>ft</i></span><span class="tp-inp"><input type="number" inputmode="decimal" data-k="in" min="0" max="11.9" step="0.5" value="' + TP.r1(p.h / TP.IN - Math.floor(p.h / TP.IN / 12) * 12) + '" aria-label="Inches"><i>in</i></span>'
-      : '<span class="tp-inp hc-cm"><input type="number" inputmode="decimal" data-k="cm" min="60" max="250" value="' + Math.round(p.h) + '" aria-label="Height in cm"><i>cm</i></span>';
+    var hIn = state.unit === 'us' ? '<span class="tp-inp"><input type="number" inputmode="numeric" data-k="ft" min="1" max="33" value="' + Math.floor(p.h / TP.IN / 12) + '" aria-label="Feet"><i>ft</i></span><span class="tp-inp"><input type="number" inputmode="decimal" data-k="in" min="0" max="11.9" step="0.5" value="' + TP.r1(p.h / TP.IN - Math.floor(p.h / TP.IN / 12) * 12) + '" aria-label="Inches"><i>in</i></span>'
+      : '<span class="tp-inp hc-cm"><input type="number" inputmode="decimal" data-k="cm" min="50" max="1000" value="' + Math.round(p.h) + '" aria-label="Height in cm"><i>cm</i></span>';
     d.innerHTML = '<span class="hc-sw" style="background:rgb(' + COLORS[idx % 5].join(',') + ')"></span>' +
       '<span class="tp-inp hc-name"><input type="text" data-k="name" maxlength="16" value="' + p.name.replace(/"/g, '') + '" aria-label="Name"></span>' +
       '<span class="tp-seg hc-sex" role="group" aria-label="Sex"><button type="button" data-k="sex" data-v="f" aria-pressed="' + (p.sex === 'f') + '">F</button><button type="button" data-k="sex" data-v="m" aria-pressed="' + (p.sex === 'm') + '">M</button></span>' +
@@ -758,8 +758,8 @@ var TP = (function () {
   var pending = 0;
   function render() { if (pending) return; pending = requestAnimationFrame(function () { pending = 0; paint(); }); }
   function paint() {
-    var ps = state.people.filter(function (p) { return p.h >= 50 && p.h <= 260; });
-    err.hidden = ps.length === state.people.length; err.textContent = 'Heights must be between 1 ft 8 in and 8 ft 6 in (50–260 cm).';
+    var ps = state.people.filter(function (p) { return p.h >= 50 && p.h <= 1010; });
+    err.hidden = ps.length === state.people.length; err.textContent = 'Heights must be between 1 ft 8 in and 33 ft (50–1000 cm).';
     var n = Math.max(ps.length, 1), cssW = cv.clientWidth || 600, cssH = Math.round(Math.min(560, Math.max(380, cssW * 0.62)));
     var dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -769,13 +769,22 @@ var TP = (function () {
     var left = 46 * dpr, top = 34 * dpr, ground = H - 26 * dpr, scale = (ground - top) / (tallest * 1.04), colW = (W - left - 8 * dpr) / n;
     // grid
     ctx.font = (11 * dpr) + 'px -apple-system,Segoe UI,Roboto,Arial,sans-serif'; ctx.fillStyle = '#7d7d7d'; ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = dpr;
-    var step = state.unit === 'us' ? 6 * TP.IN : 10, lab = state.unit === 'us' ? function (v) { var t = Math.round(v / TP.IN); return Math.floor(t / 12) + '′' + (t % 12 ? (t % 12) + '″' : ''); } : function (v) { return Math.round(v); };
+    // one scale for everyone: shrink it if a figure would not fit its column
+    var fit = 1;
+    ps.forEach(function (p) {
+      var hh = Math.max(120, Math.min(230, p.h)), b = C.makeBody(p.sex, hh, (p.sex === 'm' ? 23.5 : 22) * Math.pow(hh / 100, 2)); C.sanitize(b);
+      var m = C.buildModel(b), half = 1; for (var y = 2; y < m.H; y += 4) { var e = C.extentsAt(m, y, 0); if (e) half = Math.max(half, -e[0], e[1]); }
+      fit = Math.min(fit, colW * 0.52 / (half * scale * p.h / hh));
+    });
+    scale *= fit;
+    var big = tallest > 260 ? (tallest > 600 ? 5 : 2.5) : 0;
+    var step = big ? (state.unit === 'us' ? 12 * TP.IN * (big > 4 ? 5 : 2) : (big > 4 ? 100 : 50)) : state.unit === 'us' ? 6 * TP.IN : 10, lab = state.unit === 'us' ? function (v) { var t = Math.round(v / TP.IN); return Math.floor(t / 12) + '′' + (t % 12 ? (t % 12) + '″' : ''); } : function (v) { return Math.round(v); };
     for (var v = 0; v <= tallest * 1.04; v += step) { var y = ground - v * scale; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(W, y); ctx.stroke(); ctx.fillText(lab(v), 6 * dpr, y + 4 * dpr); }
     ps.forEach(function (p, i) {
       var hh = Math.max(120, Math.min(230, p.h)), b = C.makeBody(p.sex, hh, (p.sex === 'm' ? 23.5 : 22) * Math.pow(hh / 100, 2)); C.sanitize(b);
       var m = C.buildModel(b), half = 1;
       for (var y = 2; y < m.H; y += 4) { var e = C.extentsAt(m, y, 0); if (e) half = Math.max(half, -e[0], e[1]); }
-      var k = p.h / hh, sc = Math.min(scale * k, colW * 0.45 / half);
+      var k = p.h / hh, sc = scale * k;
       var fw = Math.ceil(half * 2 * sc + 8), fh = Math.ceil(hh * sc + 6), off = document.createElement('canvas'); off.width = fw; off.height = fh;
       var oc = off.getContext('2d'), img = oc.createImageData(fw, fh);
       C.rasterize(img.data, fw, fh, m, { cxPx: fw / 2, groundPx: fh - 2, scale: sc, theta: 0, color: COLORS[state.people.indexOf(p) % 5] });

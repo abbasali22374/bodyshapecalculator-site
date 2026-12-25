@@ -317,3 +317,18 @@ nav.pg-toc.pg-toc--legal li { padding: 5px 0 !important; font-size: 14px; }
   .nav-item .nav-top{border-bottom:0!important}
   .nav-sub{border-bottom:0;transition:transform .15s}
 }
+
+/* Quick shape test on the body shape guides */
+.shape-check.shape-check{background:#1a1a1a;border:1px solid #2f2a1c;border-radius:16px;padding:18px 20px;margin:0 0 28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.shape-check .shape-check-h.shape-check-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.shape-check-h strong{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:#f5efe0;line-height:1.25}
+.shape-check.shape-check button{background:none;border:1px solid #3a3425;color:#e8c97a;border-radius:100px;padding:5px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.shape-check-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shape-check label{display:block;font-size:12.5px;color:#a9a395}
+.shape-check.shape-check label span{display:block;margin-bottom:5px}
+.shape-check label div{position:relative}
+.shape-check.shape-check input{width:100%;box-sizing:border-box;background:#111;border:1px solid #333;border-radius:10px;color:#f5efe0;font-size:17px;padding:10px 32px 10px 12px}
+.shape-check input:focus{outline:2px solid #c9a84c;outline-offset:1px}
+.shape-check i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:#8a8a8a}
+.shape-check .shape-check-out{margin:12px 0 0!important;font-size:15px;line-height:1.6;color:#cfc7b6;min-height:24px}
+.shape-check-out b{color:#e8c97a}
